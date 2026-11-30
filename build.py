@@ -186,6 +186,9 @@ def read_tenders(path: Path) -> list[Tender]:
     with open(path, newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
         cols = resolve_columns(reader.fieldnames or [])
+        absent = sorted(k for k, c in cols.items() if not c)
+        if absent:
+            print(f"  {path.name}: columns not found for {absent}")
         missing = [k for k in ("ref", "title", "closes") if not cols[k]]
         if missing:
             raise SystemExit(f"{path.name}: can't find required columns {missing}. "
@@ -571,7 +574,8 @@ def build(open_csv: Path, new_csv: Path | None, cfg: dict, out: Path, state: Pat
     statuses: dict[str, int] = {}
     for t in by_ref.values():
         statuses[t.status or "(blank)"] = statuses.get(t.status or "(blank)", 0) + 1
-    print(f"Read {len(by_ref)} notices; status counts: {statuses}")
+    with_desc = sum(1 for t in by_ref.values() if t.description or t.description_fr)
+    print(f"Read {len(by_ref)} notices ({with_desc} with a description); status counts: {statuses}")
 
     matches = []
     for t in by_ref.values():

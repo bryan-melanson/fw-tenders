@@ -34,8 +34,12 @@ keywords = [
 # Each maps to the chip it should count toward.
 [match.aliases]
 "micrologiciel" = "firmware"
-"embarqué" = "embedded"
-"embarqués" = "embedded"
+# Not bare "embarqué": "tondeuse à conducteur embarqué" is a riding mower.
+"système embarqué" = "embedded"
+"systèmes embarqués" = "embedded"
+"logiciel embarqué" = "embedded"
+"logiciels embarqués" = "embedded"
+"électronique embarquée" = "embedded"
 "embedded software" = "embedded"
 "embedded systems" = "embedded"
 "microcontrôleur" = "microcontroller"
