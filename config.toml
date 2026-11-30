@@ -57,7 +57,13 @@ keywords = [
 # min_score points to be listed.
 title = 3
 body = 1
-min_score = 2
+min_score = 1
+
+[match.title_only]
+# Keywords too common in ordinary prose ("embedded in the contract") to count
+# when they appear only in the description. Their aliases (e.g. "embedded
+# software") still count anywhere.
+keywords = ["embedded"]
 
 [match.unspsc]
 # Optional: UNSPSC code prefixes that count as a match on their own (2 points).

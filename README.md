@@ -35,8 +35,11 @@ badges carry over between builds.
 ## Tuning matches
 
 - Every matched keyword earns points: **3** if it's in the title, **1** if it's
-  only in the description. A tender needs `min_score` points (2 by default) to
-  show up. This keeps out notices where "embedded" appears once in passing.
+  only in the description. A tender needs `min_score` points (1 by default).
+  "Best match" sorting uses these scores.
+- Keywords under `[match.title_only]` count only in titles. "embedded" is
+  listed there because it shows up in ordinary prose; phrases like "embedded
+  software" still count anywhere.
 - `aliases` match French terms and synonyms against your chips
   (`micrologiciel` → firmware).
 - `exclude.phrases` drops false positives. "PCB" also means polychlorinated

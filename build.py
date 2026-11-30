@@ -229,7 +229,8 @@ class Matcher:
         self.chips: list[str] = list(m["keywords"])
         terms: dict[str, str] = {k: k for k in self.chips}
         terms.update(m.get("aliases", {}))
-        self.terms = [(_term_regex(t), chip) for t, chip in terms.items()]
+        title_only = {k.lower() for k in m.get("title_only", {}).get("keywords", [])}
+        self.terms = [(_term_regex(t), chip, t.lower() in title_only) for t, chip in terms.items()]
         s = m.get("scoring", {})
         self.w_title, self.w_body, self.min_score = s.get("title", 3), s.get("body", 1), s.get("min_score", 2)
         self.unspsc = [str(p) for p in m.get("unspsc", {}).get("prefixes", [])]
@@ -244,7 +245,7 @@ class Matcher:
         hits: dict[str, None] = {}
         reasons: list[str] = []
         score = 0
-        for rx, chip in self.terms:
+        for rx, chip, title_only in self.terms:
             mt = rx.search(title)
             if mt:
                 if chip not in hits:
@@ -252,7 +253,7 @@ class Matcher:
                     reasons.append(f"“{mt.group(0)}” in the title")
                 hits[chip] = None
                 continue
-            mb = rx.search(body)
+            mb = None if title_only else rx.search(body)
             if mb and chip not in hits:
                 score += self.w_body
                 hits[chip] = None

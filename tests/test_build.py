@@ -65,6 +65,10 @@ ROWS = [
         desc="Desks with embedded cable trays."),
     row(title="Embedded software support", ref="TEST-005", closes="2026-11-01", status="Open",
         desc="Already closed."),
+    row(title="RFSA for Riding Mowers", title_fr="Tondeuse à conducteur embarqué", ref="TEST-007",
+        closes="2027-01-31", status="Open", desc="Riding mowers for grounds maintenance."),
+    row(title="Sensor maintenance services", ref="TEST-008", closes="2026-12-15", status="Open",
+        desc="Includes updating firmware on existing units."),
     row(title="RTOS port", ref="TEST-006", closes="2026-12-20", status="Cancelled"),
 ]
 
@@ -84,7 +88,7 @@ class BuildTest(unittest.TestCase):
         self.by_ref = {t.ref: t for t in self.matches}
 
     def test_selects_right_tenders(self):
-        self.assertEqual(set(self.by_ref), {"TEST-001", "TEST-002"})
+        self.assertEqual(set(self.by_ref), {"TEST-001", "TEST-002", "TEST-008"})
 
     def test_hits_and_french(self):
         self.assertEqual(self.by_ref["TEST-001"].hits[:2], ["firmware", "Cortex-M"])
@@ -103,7 +107,7 @@ class BuildTest(unittest.TestCase):
         self.assertTrue((self.out / "t" / "test-001.html").exists())
         self.assertTrue((self.out / "t" / "test-001.ics").exists())
         data = json.loads((self.out / "data.json").read_text())
-        self.assertEqual(data["count"], 2)
+        self.assertEqual(data["count"], 3)
         self.assertTrue(self.by_ref["TEST-001"].is_new)
 
 
