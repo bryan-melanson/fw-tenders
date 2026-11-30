@@ -4,7 +4,7 @@
 
 [site]
 title = "Firmware Tenders"
-tagline = "Federal opportunities in embedded systems, from CanadaBuys open data"
+tagline = "Federal embedded, software and hardware opportunities, from CanadaBuys open data"
 # Public URL of the site (used in calendar files). Leave empty if unsure.
 base_url = ""
 # A tender counts as "new" for this many days after it first appears.
@@ -28,6 +28,9 @@ keywords = [
   "PCB",
   "IEC 62304",
   "data logger",
+  "software",
+  "hardware",
+  "electronics",
 ]
 
 # Also matched, but not shown as chips (synonyms, French terms, spellings).
@@ -51,6 +54,27 @@ keywords = [
 "circuit imprimé" = "PCB"
 "datalogger" = "data logger"
 "enregistreur de données" = "data logger"
+# Software development (counts anywhere; bare "software" is title-only below)
+"software development" = "software"
+"software engineering" = "software"
+"software developer" = "software"
+"software developers" = "software"
+"custom software" = "software"
+"application development" = "software"
+"développement de logiciels" = "software"
+"développement logiciel" = "software"
+"génie logiciel" = "software"
+# Hardware / electronics design
+"hardware design" = "hardware"
+"hardware development" = "hardware"
+"hardware engineering" = "hardware"
+"conception de matériel" = "hardware"
+"electronic design" = "electronics"
+"electronics design" = "electronics"
+"electronic engineering" = "electronics"
+"electrical engineering" = "electronics"
+"circuit design" = "electronics"
+"conception électronique" = "electronics"
 
 [match.scoring]
 # Points per keyword hit in the title vs. elsewhere. A tender needs at least
@@ -63,7 +87,7 @@ min_score = 1
 # Keywords too common in ordinary prose ("embedded in the contract") to count
 # when they appear only in the description. Their aliases (e.g. "embedded
 # software") still count anywhere.
-keywords = ["embedded"]
+keywords = ["embedded", "software", "hardware", "electronics"]
 
 [match.unspsc]
 # Optional: UNSPSC code prefixes that count as a match on their own (2 points).
@@ -75,3 +99,10 @@ prefixes = []
 # Phrases that disqualify a tender even if keywords hit.
 # "PCB" also means polychlorinated biphenyls in environmental cleanup tenders.
 phrases = ["polychlorinated", "biphényles", "PCB disposal", "PCB-contaminated"]
+# Checked against the title only: purchases of off-the-shelf products rather
+# than development work, and "hardware" in the building-supplies sense.
+title_phrases = [
+  "licence", "licences", "license", "licenses", "licensing", "subscription",
+  "subscriptions", "renewal", "door hardware", "builders hardware",
+  "finishing hardware", "hardware store",
+]

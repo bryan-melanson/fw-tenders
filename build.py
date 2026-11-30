@@ -234,12 +234,15 @@ class Matcher:
         s = m.get("scoring", {})
         self.w_title, self.w_body, self.min_score = s.get("title", 3), s.get("body", 1), s.get("min_score", 2)
         self.unspsc = [str(p) for p in m.get("unspsc", {}).get("prefixes", [])]
-        self.exclude = [_term_regex(p) for p in m.get("exclude", {}).get("phrases", [])]
+        ex = m.get("exclude", {})
+        self.exclude = [_term_regex(p) for p in ex.get("phrases", [])]
+        self.exclude_title = [_term_regex(p) for p in ex.get("title_phrases", [])]
 
     def score(self, t: Tender) -> None:
         title = f"{t.title}\n{t.title_fr}"
         body = f"{t.description}\n{t.description_fr}\n{t.unspsc_desc}\n{t.gsin_desc}"
-        if any(rx.search(title) or rx.search(body) for rx in self.exclude):
+        if (any(rx.search(title) or rx.search(body) for rx in self.exclude)
+                or any(rx.search(title) for rx in self.exclude_title)):
             t.score = 0
             return
         hits: dict[str, None] = {}

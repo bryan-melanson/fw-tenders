@@ -69,6 +69,10 @@ ROWS = [
         closes="2027-01-31", status="Open", desc="Riding mowers for grounds maintenance."),
     row(title="Sensor maintenance services", ref="TEST-008", closes="2026-12-15", status="Open",
         desc="Includes updating firmware on existing units."),
+    row(title="Software licence renewal", ref="TEST-009", closes="2026-12-15", status="Open",
+        desc="Renewal of software subscriptions."),
+    row(title="Custom software development for case tracking", ref="TEST-012", closes="2026-12-15", status="Open",
+        desc="Agile team to build a web application."),
     row(title="RTOS port", ref="TEST-006", closes="2026-12-20", status="Cancelled"),
 ]
 
@@ -88,7 +92,7 @@ class BuildTest(unittest.TestCase):
         self.by_ref = {t.ref: t for t in self.matches}
 
     def test_selects_right_tenders(self):
-        self.assertEqual(set(self.by_ref), {"TEST-001", "TEST-002", "TEST-008"})
+        self.assertEqual(set(self.by_ref), {"TEST-001", "TEST-002", "TEST-008", "TEST-012"})
 
     def test_hits_and_french(self):
         self.assertEqual(self.by_ref["TEST-001"].hits[:2], ["firmware", "Cortex-M"])
@@ -107,7 +111,7 @@ class BuildTest(unittest.TestCase):
         self.assertTrue((self.out / "t" / "test-001.html").exists())
         self.assertTrue((self.out / "t" / "test-001.ics").exists())
         data = json.loads((self.out / "data.json").read_text())
-        self.assertEqual(data["count"], 3)
+        self.assertEqual(data["count"], 4)
         self.assertTrue(self.by_ref["TEST-001"].is_new)
 
 

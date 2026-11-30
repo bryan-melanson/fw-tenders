@@ -37,9 +37,12 @@ badges carry over between builds.
 - Every matched keyword earns points: **3** if it's in the title, **1** if it's
   only in the description. A tender needs `min_score` points (1 by default).
   "Best match" sorting uses these scores.
-- Keywords under `[match.title_only]` count only in titles. "embedded" is
-  listed there because it shows up in ordinary prose; phrases like "embedded
-  software" still count anywhere.
+- Keywords under `[match.title_only]` count only in titles. "embedded",
+  "software", "hardware" and "electronics" are listed there because they show
+  up in ordinary prose; phrases like "software development" or "hardware
+  design" still count anywhere.
+- `exclude.title_phrases` drops tenders whose title shows they're product
+  purchases (licences, subscriptions) or building hardware.
 - `aliases` match French terms and synonyms against your chips
   (`micrologiciel` → firmware).
 - `exclude.phrases` drops false positives. "PCB" also means polychlorinated
