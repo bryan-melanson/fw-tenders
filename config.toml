@@ -1,0 +1,67 @@
+# Firmware Tenders configuration.
+# Edit the keyword list to tune what shows up. Matching is case-insensitive
+# and on whole words, across the English AND French title/description.
+
+[site]
+title = "Firmware Tenders"
+tagline = "Federal opportunities in embedded systems, from CanadaBuys open data"
+# Public URL of the site (used in calendar files). Leave empty if unsure.
+base_url = ""
+# A tender counts as "new" for this many days after it first appears.
+new_days = 3
+
+[source]
+open_url = "https://canadabuys.canada.ca/opendata/pub/openTenderNotice-ouvertAvisAppelOffres.csv"
+new_url  = "https://canadabuys.canada.ca/opendata/pub/newTenderNotice-nouvelAvisAppelOffres.csv"
+
+[match]
+# Shown as filter chips on the site, in this order.
+keywords = [
+  "firmware",
+  "embedded",
+  "microcontroller",
+  "Cortex-M",
+  "STM32",
+  "RTOS",
+  "FPGA",
+  "bootloader",
+  "PCB",
+  "IEC 62304",
+  "data logger",
+]
+
+# Also matched, but not shown as chips (synonyms, French terms, spellings).
+# Each maps to the chip it should count toward.
+[match.aliases]
+"micrologiciel" = "firmware"
+"embarqué" = "embedded"
+"embarqués" = "embedded"
+"embedded software" = "embedded"
+"embedded systems" = "embedded"
+"microcontrôleur" = "microcontroller"
+"MCU" = "microcontroller"
+"FreeRTOS" = "RTOS"
+"Zephyr" = "RTOS"
+"real-time operating system" = "RTOS"
+"printed circuit board" = "PCB"
+"circuit imprimé" = "PCB"
+"datalogger" = "data logger"
+"enregistreur de données" = "data logger"
+
+[match.scoring]
+# Points per keyword hit in the title vs. elsewhere. A tender needs at least
+# min_score points to be listed.
+title = 3
+body = 1
+min_score = 2
+
+[match.unspsc]
+# Optional: UNSPSC code prefixes that count as a match on their own (2 points).
+# Each matched tender's page shows its UNSPSC code, so add codes here once
+# you see which ones your good matches use.
+prefixes = []
+
+[match.exclude]
+# Phrases that disqualify a tender even if keywords hit.
+# "PCB" also means polychlorinated biphenyls in environmental cleanup tenders.
+phrases = ["polychlorinated", "biphényles", "PCB disposal", "PCB-contaminated"]
