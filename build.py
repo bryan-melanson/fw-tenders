@@ -568,6 +568,11 @@ def build(open_csv: Path, new_csv: Path | None, cfg: dict, out: Path, state: Pat
             new_refs.add(t.ref)
             by_ref.setdefault(t.ref, t)
 
+    statuses: dict[str, int] = {}
+    for t in by_ref.values():
+        statuses[t.status or "(blank)"] = statuses.get(t.status or "(blank)", 0) + 1
+    print(f"Read {len(by_ref)} notices; status counts: {statuses}")
+
     matches = []
     for t in by_ref.values():
         if t.status and t.status.lower() not in ("open", "active"):
@@ -622,8 +627,10 @@ def main() -> None:
 
     matches = build(open_csv, new_csv, cfg, args.out, args.state)
     print(f"Built {args.out} with {len(matches)} matching open tenders.")
-    for t in matches[:10]:
-        print(f"  [{t.score:>2}] {fmt_date(t.closes):>13}  {t.title[:70]}  ({', '.join(t.hits)})")
+    for t in matches[:25]:
+        print(f"  [{t.score:>2}] {fmt_date(t.closes):>13}  {t.title[:70]}")
+        for r in t.reasons:
+            print(f"         - {r}")
 
 
 if __name__ == "__main__":
