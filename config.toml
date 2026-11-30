@@ -71,8 +71,8 @@ keywords = [
 "conception de matériel" = "hardware"
 "electronic design" = "electronics"
 "electronics design" = "electronics"
-"electronic engineering" = "electronics"
-"electrical engineering" = "electronics"
+# Not "electrical/electronic engineering": those appear in building-design
+# and construction tenders.
 "circuit design" = "electronics"
 "conception électronique" = "electronics"
 
@@ -104,5 +104,8 @@ phrases = ["polychlorinated", "biphényles", "PCB disposal", "PCB-contaminated"]
 title_phrases = [
   "licence", "licences", "license", "licenses", "licensing", "subscription",
   "subscriptions", "renewal", "door hardware", "builders hardware",
-  "finishing hardware", "hardware store",
+  "finishing hardware", "hardware store", "vehicular hardware", "abrasives",
 ]
+# Procurement categories to skip entirely (matched as text in the category
+# field). Construction tenders mention engineering disciplines constantly.
+categories = ["CNST", "Construction"]

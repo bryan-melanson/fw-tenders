@@ -237,11 +237,14 @@ class Matcher:
         ex = m.get("exclude", {})
         self.exclude = [_term_regex(p) for p in ex.get("phrases", [])]
         self.exclude_title = [_term_regex(p) for p in ex.get("title_phrases", [])]
+        self.exclude_cats = [c.lower() for c in ex.get("categories", [])]
 
     def score(self, t: Tender) -> None:
         title = f"{t.title}\n{t.title_fr}"
         body = f"{t.description}\n{t.description_fr}\n{t.unspsc_desc}\n{t.gsin_desc}"
-        if (any(rx.search(title) or rx.search(body) for rx in self.exclude)
+        cat = t.category.lower()
+        if (any(c in cat for c in self.exclude_cats)
+                or any(rx.search(title) or rx.search(body) for rx in self.exclude)
                 or any(rx.search(title) for rx in self.exclude_title)):
             t.score = 0
             return
